@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Modern Calculator</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      margin: 0;
+    }
+
+    .calculator {
+      background: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 320px;
+    }
+
+    #display {
+      width: 100%;
+      height: 60px;
+      margin-bottom: 20px;
+      text-align: right;
+      font-size: 28px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #f3f3f3;
+      color: #333;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      height: 60px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button.number {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    button.operator {
+      background: #4a90e2;
+      color: #fff;
+    }
+
+    button.function {
+      background: #ff6b6b;
+      color: #fff;
+    }
+
+    button.zero {
+      grid-column: span 2;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" id="display" value="0" disabled>
+    <div class="buttons">
+      <button class="function" onclick="clearAll()">AC</button>
+      <button class="function" onclick="deleteLast()">DEL</button>
+      <button class="operator" onclick="press('/')">÷</button>
+      <button class="operator" onclick="press('*')">×</button>
+
+      <button class="number" onclick="press('7')">7</button>
+      <button class="number" onclick="press('8')">8</button>
+      <button class="number" onclick="press('9')">9</button>
+      <button class="operator" onclick="press('-')">−</button>
+
+      <button class="number" onclick="press('4')">4</button>
+      <button class="number" onclick="press('5')">5</button>
+      <button class="number" onclick="press('6')">6</button>
+      <button class="operator" onclick="press('+')">+</button>
+
+      <button class="number" onclick="press('1')">1</button>
+      <button class="number" onclick="press('2')">2</button>
+      <button class="number" onclick="press('3')">3</button>
+      <button class="operator" onclick="calculate()">=</button>
+
+      <button class="number zero" onclick="press('0')">0</button>
+      <button class="number" onclick="press('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    function press(value) {
+      let display = document.getElementById("display");
+      if (display.value === "0" && value !== ".") {
+        display.value = value;
+      } else {
+        display.value += value;
+      }
+    }
+
+    function calculate() {
+      let display = document.getElementById("display");
+      try {
+        display.value = eval(display.value);
+      } catch {
+        display.value = "Error";
+      }
+    }
+
+    function clearAll() {
+      document.getElementById("display").value = "0";
+    }
+
+    function deleteLast() {
+      let display = document.getElementById("display");
+      display.value = display.value.slice(0, -1) || "0";
+    }
+  </script>
+</body>
+</html>
